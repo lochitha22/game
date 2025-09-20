@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM Quest - Learn Through Adventure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.6s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(34, 197, 94, 0.8); }
+        }
+        
+        .star-rating {
+            color: #fbbf24;
+            filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3));
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
+    <!-- Language Selector -->
+    <div class="fixed top-4 right-4 z-50">
+        <select id="languageSelector" class="bg-white rounded-full px-4 py-2 shadow-lg border-2 border-purple-200 text-sm font-medium">
+            <option value="en">🇺🇸 English</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="hi">🇮🇳 हिंदी</option>
+        </select>
+    </div>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 px-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                    <span class="text-2xl">🚀</span>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold">STEM Quest</h1>
+                    <p class="text-purple-100 text-sm">Learn Through Adventure</p>
+                </div>
+            </div>
+            
+            <!-- User Avatar & Progress -->
+            <div class="flex items-center space-x-4">
+                <div class="text-right hidden md:block">
+                    <p class="text-sm text-purple-100">Welcome back, Alex!</p>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs">Level 5</span>
+                        <div class="w-20 h-2 bg-purple-300 rounded-full">
+                            <div class="w-3/4 h-full bg-yellow-400 rounded-full progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+                    <span class="text-xl">👨‍🎓</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white rounded-2xl p-4 text-center shadow-lg card-hover">
+                <div class="text-2xl mb-2">⭐</div>
+                <div class="text-2xl font-bold text-purple-600">1,247</div>
+                <div class="text-sm text-gray-600">Points Earned</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 text-center shadow-lg card-hover">
+                <div class="text-2xl mb-2">🏆</div>
+                <div class="text-2xl font-bold text-green-600">12</div>
+                <div class="text-sm text-gray-600">Badges</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 text-center shadow-lg card-hover">
+                <div class="text-2xl mb-2">🔥</div>
+                <div class="text-2xl font-bold text-orange-600">7</div>
+                <div class="text-sm text-gray-600">Day Streak</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 text-center shadow-lg card-hover">
+                <div class="text-2xl mb-2">👥</div>
+                <div class="text-2xl font-bold text-blue-600">#3</div>
+                <div class="text-sm text-gray-600">Class Rank</div>
+            </div>
+        </div>
+
+        <!-- Current Mission -->
+        <div class="bg-gradient-to-r from-green-400 to-blue-500 rounded-3xl p-6 mb-8 text-white pulse-glow">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold mb-2">🎯 Current Mission</h2>
+                    <p class="text-green-100 mb-3">Complete the Solar System Explorer</p>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-32 h-3 bg-green-300 rounded-full">
+                            <div class="w-2/3 h-full bg-white rounded-full progress-bar"></div>
+                        </div>
+                        <span class="text-sm">67% Complete</span>
+                    </div>
+                </div>
+                <button class="bg-white text-green-600 px-6 py-3 rounded-full font-bold hover:bg-green-50 transition-colors">
+                    Continue →
+                </button>
+            </div>
+        </div>
+
+        <!-- Subject Areas -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Math -->
+            <div class="bg-white rounded-3xl p-6 shadow-lg card-hover cursor-pointer" onclick="openSubject('math')">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🔢</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Mathematics</h3>
+                    <p class="text-sm text-gray-600 mb-4">Solve puzzles and unlock number mysteries</p>
+                    <div class="flex justify-center space-x-1 mb-3">
+                        <span class="star-rating">★★★★☆</span>
+                    </div>
+                    <div class="bg-pink-100 rounded-full px-3 py-1 text-xs text-pink-700 font-medium">
+                        8 Challenges Available
+                    </div>
+                </div>
+            </div>
+
+            <!-- Science -->
+            <div class="bg-white rounded-3xl p-6 shadow-lg card-hover cursor-pointer" onclick="openSubject('science')">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-teal-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🧪</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Science</h3>
+                    <p class="text-sm text-gray-600 mb-4">Conduct virtual experiments and discoveries</p>
+                    <div class="flex justify-center space-x-1 mb-3">
+                        <span class="star-rating">★★★☆☆</span>
+                    </div>
+                    <div class="bg-green-100 rounded-full px-3 py-1 text-xs text-green-700 font-medium">
+                        12 Experiments Ready
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology -->
+            <div class="bg-white rounded-3xl p-6 shadow-lg card-hover cursor-pointer" onclick="openSubject('tech')">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">💻</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Technology</h3>
+                    <p class="text-sm text-gray-600 mb-4">Build apps and learn coding through games</p>
+                    <div class="flex justify-center space-x-1 mb-3">
+                        <span class="star-rating">★★☆☆☆</span>
+                    </div>
+                    <div class="bg-blue-100 rounded-full px-3 py-1 text-xs text-blue-700 font-medium">
+                        6 Projects Waiting
+                    </div>
+                </div>
+            </div>
+
+            <!-- Engineering -->
+            <div class="bg-white rounded-3xl p-6 shadow-lg card-hover cursor-pointer" onclick="openSubject('engineering')">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">⚙️</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Engineering</h3>
+                    <p class="text-sm text-gray-600 mb-4">Design and build amazing structures</p>
+                    <div class="flex justify-center space-x-1 mb-3">
+                        <span class="star-rating">★★★★★</span>
+                    </div>
+                    <div class="bg-yellow-100 rounded-full px-3 py-1 text-xs text-yellow-700 font-medium">
+                        5 Blueprints Ready
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="text-2xl mr-3">🏆</span>
+                Class Leaderboard
+            </h2>
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-4 bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-2xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold">1</div>
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center">
+                            <span class="text-lg">👩‍🎓</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">Maria Santos</p>
+                            <p class="text-sm text-gray-600">Level 8 • 2,340 points</p>
+                        </div>
+                    </div>
+                    <div class="text-2xl">🥇</div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 bg-gradient-to-r from-gray-100 to-gray-200 rounded-2xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center text-white font-bold">2</div>
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-green-500 rounded-full flex items-center justify-center">
+                            <span class="text-lg">👨‍🎓</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">Carlos Rodriguez</p>
+                            <p class="text-sm text-gray-600">Level 7 • 1,890 points</p>
+                        </div>
+                    </div>
+                    <div class="text-2xl">🥈</div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 bg-gradient-to-r from-orange-100 to-orange-200 rounded-2xl border-2 border-orange-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold">3</div>
+                        <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+                            <span class="text-lg">👨‍🎓</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">Alex Johnson (You!)</p>
+                            <p class="text-sm text-gray-600">Level 5 • 1,247 points</p>
+                        </div>
+                    </div>
+                    <div class="text-2xl">🥉</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Achievements -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="text-2xl mr-3">🎖️</span>
+                Recent Achievements
+            </h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl p-4 text-center bounce-in">
+                    <div class="text-3xl mb-2">🧮</div>
+                    <h3 class="font-bold text-purple-800">Math Wizard</h3>
+                    <p class="text-sm text-purple-600">Solved 50 algebra problems</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-100 to-green-200 rounded-2xl p-4 text-center bounce-in">
+                    <div class="text-3xl mb-2">🔬</div>
+                    <h3 class="font-bold text-green-800">Lab Explorer</h3>
+                    <p class="text-sm text-green-600">Completed 10 experiments</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-4 text-center bounce-in">
+                    <div class="text-3xl mb-2">🚀</div>
+                    <h3 class="font-bold text-blue-800">Space Pioneer</h3>
+                    <p class="text-sm text-blue-600">Explored the solar system</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Offline Status Indicator -->
+    <div id="offlineIndicator" class="fixed bottom-4 left-4 bg-orange-500 text-white px-4 py-2 rounded-full shadow-lg hidden">
+        📱 Offline Mode Active
+    </div>
+
+    <!-- Subject Modal -->
+    <div id="subjectModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6">
+            <div class="text-center">
+                <div id="modalIcon" class="w-20 h-20 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl"></div>
+                <h2 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-4"></h2>
+                <p id="modalDescription" class="text-gray-600 mb-6"></p>
+                
+                <div class="space-y-3 mb-6">
+                    <button class="w-full bg-gradient-to-r from-green-400 to-blue-500 text-white py-3 rounded-2xl font-bold hover:shadow-lg transition-all">
+                        🎮 Start Interactive Lesson
+                    </button>
+                    <button class="w-full bg-gradient-to-r from-purple-400 to-pink-500 text-white py-3 rounded-2xl font-bold hover:shadow-lg transition-all">
+                        🏆 Take Challenge Quiz
+                    </button>
+                    <button class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white py-3 rounded-2xl font-bold hover:shadow-lg transition-all">
+                        📚 Review Past Lessons
+                    </button>
+                </div>
+                
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 font-medium">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Subject data
+        const subjects = {
+            math: {
+                title: 'Mathematics Adventure',
+                description: 'Solve puzzles, crack codes, and discover the magic of numbers through interactive games and challenges.',
+                icon: '🔢',
+                gradient: 'from-pink-400 to-red-500'
+            },
+            science: {
+                title: 'Science Laboratory',
+                description: 'Conduct virtual experiments, explore the natural world, and make amazing scientific discoveries.',
+                icon: '🧪',
+                gradient: 'from-green-400 to-teal-500'
+            },
+            tech: {
+                title: 'Technology Workshop',
+                description: 'Learn coding, build apps, and create digital solutions through hands-on projects and games.',
+                icon: '💻',
+                gradient: 'from-blue-400 to-purple-500'
+            },
+            engineering: {
+                title: 'Engineering Studio',
+                description: 'Design bridges, build robots, and solve real-world problems through creative engineering challenges.',
+                icon: '⚙️',
+                gradient: 'from-yellow-400 to-orange-500'
+            }
+        };
+
+        // Open subject modal
+        function openSubject(subjectKey) {
+            const subject = subjects[subjectKey];
+            const modal = document.getElementById('subjectModal');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+
+            modalIcon.innerHTML = subject.icon;
+            modalIcon.className = `w-20 h-20 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl bg-gradient-to-br ${subject.gradient}`;
+            modalTitle.textContent = subject.title;
+            modalDescription.textContent = subject.description;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('subjectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Language selector
+        document.getElementById('languageSelector').addEventListener('change', function(e) {
+            const language = e.target.value;
+            // In a real app, this would trigger translation
+            console.log('Language changed to:', language);
+            
+            // Show feedback
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            notification.textContent = `Language changed to ${e.target.options[e.target.selectedIndex].text}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        });
+
+        // Offline detection
+        function updateOfflineStatus() {
+            const indicator = document.getElementById('offlineIndicator');
+            if (!navigator.onLine) {
+                indicator.classList.remove('hidden');
+            } else {
+                indicator.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('online', updateOfflineStatus);
+        window.addEventListener('offline', updateOfflineStatus);
+        updateOfflineStatus();
+
+        // Simulate progress updates
+        function updateProgress() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const currentWidth = parseInt(bar.style.width) || 0;
+                if (currentWidth < 100) {
+                    bar.style.width = (currentWidth + Math.random() * 5) + '%';
+                }
+            });
+        }
+
+        // Update progress every 10 seconds for demo
+        setInterval(updateProgress, 10000);
+
+        // Add click handlers for interactive elements
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.card-hover')) {
+                e.target.closest('.card-hover').style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.closest('.card-hover').style.transform = '';
+                }, 150);
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('subjectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'981fa0d1758c936b',t:'MTc1ODM1MzUzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
